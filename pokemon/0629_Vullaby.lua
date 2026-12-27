@@ -4,7 +4,7 @@ local vullaby={
   pos = PokemonSprites["vullaby"].base.pos,
   config = { extra = { money_mod = 1, money_mod2 = 2, rounds = 4} },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.money_mod, center.ability.extra.money_mod2, center.ability.extra.rounds } }
   end,
   rarity = 1,
@@ -56,7 +56,7 @@ local mandibuzz={
   pos = PokemonSprites["mandibuzz"].base.pos,
   config = { extra = { money_mod = 1, money_mod2 = 2, d_size = 1} },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.money_mod, center.ability.extra.money_mod2, center.ability.extra.d_size } }
   end,
   rarity = "poke_safari",

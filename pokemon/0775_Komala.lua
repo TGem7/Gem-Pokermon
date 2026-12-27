@@ -4,7 +4,7 @@ local komala={
   pos = PokemonSprites["komala"].base.pos,
   config = {extra = {scry = 2, retriggers = 1, targets = {{value = "Ace", id = "14"}, {value = "King", id = "13"}, {value = "Queen", id = "12"}}}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue + 1] = {set = 'Other', key = 'scry_cards'}
     info_queue[#info_queue+1] = {set = 'Other', key = 'nature', vars = {"rank"}}
     local card_vars = {center.ability.extra.scry}

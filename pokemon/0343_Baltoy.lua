@@ -5,7 +5,7 @@ local baltoy = {
   pos = PokemonSprites["baltoy"].base.pos,
   config = {extra = {mult = 0, hazard_level = 1, mult_mod = 1}, evo_rqmt = 20},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = {set = 'Other', key = 'hazard_level', vars = poke_get_hazard_level_vars()}
     info_queue[#info_queue+1] = G.P_CENTERS.m_poke_hazard
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.hazard_level}}
@@ -53,7 +53,7 @@ local claydol = {
   pos = PokemonSprites["claydol"].base.pos,
   config = {extra = {mult = 0, hazard_level = 1, mult_mod = 1, discards_remaining = 3}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = {set = 'Other', key = 'hazard_level', vars = poke_get_hazard_level_vars()}
     info_queue[#info_queue+1] = G.P_CENTERS.m_poke_hazard
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.hazard_level, center.ability.extra.discards_remaining}}

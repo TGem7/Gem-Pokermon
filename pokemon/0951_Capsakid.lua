@@ -7,7 +7,7 @@ local capsakid = {
   pos = PokemonSprites["capsakid"].base.pos,
   config = {extra = {mult = 6}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = G.P_CENTERS.m_poke_seed
     info_queue[#info_queue+1] = G.P_CENTERS.c_poke_firestone
     return {vars = {center.ability.extra.mult}}
@@ -48,7 +48,7 @@ local scovillain = {
   pos = PokemonSprites["scovillain"].base.pos,
   config = {extra = {Xmult_multi = 2}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_mult
       info_queue[#info_queue+1] = G.P_CENTERS.m_poke_seed
@@ -116,7 +116,7 @@ local mega_scovillain = {
   soul_pos = {x = 9, y = 6},
   config = {extra = {Xmult_multi = 3}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_poke_seed
     end

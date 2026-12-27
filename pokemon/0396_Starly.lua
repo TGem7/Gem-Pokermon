@@ -4,7 +4,7 @@ local starly={
   pos = {x = 10, y = 26},
   config = {extra = {mult = 0,mult_mod = 1,rank = "2", id = 2}, evo_rqmt = 13},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.rounds, localize(center.ability.extra.rank or "2", 'ranks')}}
   end,
   rarity = 1,
@@ -52,7 +52,7 @@ local staravia={
   pos = PokemonSprites["staravia"].base.pos,
   config = {extra = {mult = 0,mult_mod = 1,rank = "2", id = 2, card_threshold = 13, cards_drawn = 0, upgrade = false}, evo_rqmt = 26},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.rounds, localize(center.ability.extra.rank or "2", 'ranks'), center.ability.extra.card_threshold, math.max(0, center.ability.extra.card_threshold - center.ability.extra.cards_drawn), 
                     center.ability.extra.upgrade and "("..localize('k_active_ex')..")" or ''}}
   end,
@@ -118,7 +118,7 @@ local staraptor={
   pos = PokemonSprites["staraptor"].base.pos,
   config = {extra = {mult = 0,mult_mod = 2,rank = "2", id = 2, card_threshold = 10, cards_drawn = 0, upgrade = false}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.rounds, localize(center.ability.extra.rank or "2", 'ranks'), center.ability.extra.card_threshold, math.max(0, center.ability.extra.card_threshold - center.ability.extra.cards_drawn), 
                     center.ability.extra.upgrade and "("..localize('k_active_ex')..")" or ''}}
   end,

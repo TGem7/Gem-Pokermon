@@ -5,7 +5,7 @@ local yamask = {
   pos = PokemonSprites["yamask"].base.pos,
   config = {extra = {}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_gold
     end
@@ -60,7 +60,7 @@ local cofagrigus ={
   pos = PokemonSprites["cofagrigus"].base.pos,
   config = {extra = {discards = 3, discards_remaining = 3, seal = 'Purple'}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_gold
       info_queue[#info_queue+1] = {key = 'purple_seal', set = 'Other'}

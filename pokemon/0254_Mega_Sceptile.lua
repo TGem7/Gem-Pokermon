@@ -8,7 +8,7 @@ local mega_sceptile={
   soul_pos = {x = 1, y = 4},
   config = {extra = {money_mod = 3, money_earned = 0, targets = {{value = "Ace", id = "14"}, {value = "King", id = "13"}, {value = "Queen", id = "12"}}, h_size = 1, odds = 2}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = {set = 'Other', key = 'nature', vars = {"rank"}}
     local card_vars = {center.ability.extra.money_mod, center.ability.extra.money_earned,
                        center.ability.extra.money_mod + ((pokermon.find_cards_by_ptype(center, "Grass") + pokermon.find_cards_by_ptype(center, "Dragon")) * center.ability.extra.money_mod)}

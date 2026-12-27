@@ -4,7 +4,7 @@ local minccino = {
   pos = PokemonSprites["minccino"].base.pos,
   config = {extra = {mult = 0, mult_mod = 2}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.c_poke_shinystone
     end
@@ -68,7 +68,7 @@ local cinccino = {
   pos = PokemonSprites["cinccino"].base.pos,
   config = {extra = {mult = 0, mult_mod = 3}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
   end,
   rarity = 'poke_safari',

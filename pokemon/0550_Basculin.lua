@@ -5,7 +5,7 @@ local basculin={
   pos = {x = 4, y = 0},
   config = { extra = { mult = 0, mult_mod = 8, rounds = 5, count = 0}, evo_rqmt = 40 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.rounds, center.ability.extra.count } }
   end,
   rarity = 2,
@@ -64,7 +64,7 @@ local basculegion={
   pos = {x = 2, y = 11},
   config = { extra = { Xmult = 1, Xmult_mod = 0.5 } },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.Xmult, center.ability.extra.Xmult_mod } }
   end,
   rarity = "poke_safari",
@@ -116,7 +116,7 @@ local basculegion_f={
   pos = {x = 4, y = 11},
   config = { extra = { mult = 0, mult_mod = 10, money_mod = 1} },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.money_mod } }
   end,
   rarity = "poke_safari",

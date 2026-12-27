@@ -5,7 +5,7 @@ local manaphy={
   soul_pos = {x = 19, y = 32}, 
   config = {extra = {Xmult = 2, Xmult_mod = .2, suit = "Hearts", card_threshold = 20, count = 0}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     local phiones = #SMODS.find_card("j_Gem_phione")
     local xmult_mod = center.ability.extra.Xmult_mod + (0.04 * phiones)
     return {vars = {center.ability.extra.Xmult, center.ability.extra.Xmult_mod, center.ability.extra.suit, math.max(0, center.ability.extra.card_threshold - center.ability.extra.count), xmult_mod}}
@@ -149,7 +149,7 @@ local phione={
   soul_pos = {x = 17, y = 32}, 
   config = {extra = {manaphy_xmult_increase = 0.04}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.manaphy_xmult_increase}}
   end,
   rarity = 4,

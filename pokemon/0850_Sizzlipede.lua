@@ -4,7 +4,7 @@ local sizzlipede = {
   pos = PokemonSprites["sizzlipede"].base.pos,
   config = { extra = { mult = 0, mult_mod = 1 }, evo_rqmt = 10 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
   end,
   rarity = 1,
@@ -17,23 +17,15 @@ local sizzlipede = {
   blueprint_compat = true,
   eternal_compat = true,
   calculate = function(self, card, context)
-    if context.cardarea == G.jokers and context.scoring_hand then
-      if context.before and not context.blueprint and #context.scoring_hand == 5 then
-          SMODS.scale_card(card, {
-            ref_value = 'mult',
-            scalar_value = 'mult_mod',
-            message_colour = G.C.MULT
-          })
-      end
-      if context.joker_main then
-        if card.ability.extra.mult > 0 then
-          return {
-            message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult}}, 
-            colour = G.C.MULT,
-            mult_mod = card.ability.extra.mult
-          }
-        end
-      end
+    if context.before and not context.blueprint and #context.scoring_hand >= 5 then
+      SMODS.scale_card(card, {
+        ref_value = 'mult',
+        scalar_value = 'mult_mod',
+        message_colour = G.C.MULT
+      })
+    end
+    if context.joker_main and card.ability.extra.mult > 0 then
+      return { mult = card.ability.extra.mult }
     end
     return pokermon.scaling_evo(self, card, context, "j_Gem_centiskorch", card.ability.extra.mult, self.config.evo_rqmt)
   end,
@@ -45,7 +37,7 @@ local centiskorch = {
   pos = PokemonSprites["centiskorch"].base.pos,
   config = { extra = { mult = 0, mult_mod = 2 } },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
   end,
   rarity = 2,
@@ -58,23 +50,15 @@ local centiskorch = {
   blueprint_compat = true,
   eternal_compat = true,
   calculate = function(self, card, context)
-    if context.cardarea == G.jokers and context.scoring_hand then
-      if context.before and not context.blueprint and #context.scoring_hand == 5 then
-          SMODS.scale_card(card, {
-            ref_value = 'mult',
-            scalar_value = 'mult_mod',
-            message_colour = G.C.MULT
-          })
-      end
-      if context.joker_main then
-        if card.ability.extra.mult > 0 then
-          return {
-            message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult}}, 
-            colour = G.C.MULT,
-            mult_mod = card.ability.extra.mult
-          }
-        end
-      end
+    if context.before and not context.blueprint and #context.scoring_hand >= 5 then
+      SMODS.scale_card(card, {
+        ref_value = 'mult',
+        scalar_value = 'mult_mod',
+        message_colour = G.C.MULT
+      })
+    end
+    if context.joker_main and card.ability.extra.mult > 0 then
+      return { mult = card.ability.extra.mult }
     end
   end,
 }

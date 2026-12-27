@@ -4,7 +4,7 @@ local trapinch = {
   pos = PokemonSprites["trapinch"].base.pos,
   config = { extra = { mult_loss = 5, mult = 25, chip_mod_minus = 1, suit = "Diamonds", rounds = 4 } },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_loss, center.ability.extra.chip_mod_minus, localize(center.ability.extra.suit, 'suits_singular'), center.ability.extra.rounds}}
   end,
   rarity = 2,
@@ -50,7 +50,7 @@ local vibrava = {
   pos = PokemonSprites["vibrava"].base.pos,
   config = { extra = { mult = 5, chip_mod_minus = 1, suit = "Diamonds", chips = 0, chip_mod = 5 }, evo_rqmt = 50 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.chip_mod_minus, localize(center.ability.extra.suit, 'suits_singular'), center.ability.extra.chips, center.ability.extra.chip_mod}}
   end,
   rarity = "poke_safari",
@@ -100,7 +100,7 @@ local flygon = {
   pos = PokemonSprites["flygon"].base.pos,
   config = { extra = { chip_mod_minus = 1, suit = "Diamonds", chips = 0, chip_mod = 5, Xmult = 1, Xmult_mod = 0.02 }, evo_rqmt = 100 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.chip_mod_minus, localize(center.ability.extra.suit, 'suits_singular'), 
     center.ability.extra.chips, center.ability.extra.chip_mod, center.ability.extra.Xmult, center.ability.extra.Xmult_mod}}
   end,
@@ -151,6 +151,7 @@ local flygon = {
 }
 
 return {
+  can_load = false,
   config_key = "Trapinch",
   list = {trapinch, vibrava, flygon}
 }

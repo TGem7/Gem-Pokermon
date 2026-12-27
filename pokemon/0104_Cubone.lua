@@ -5,7 +5,7 @@ local alolan_marowak={
   pos = {x = 6, y = 4},
   config = {extra = {xmult = 1, Xmult_mod = 0.4}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = G.P_CENTERS.c_poke_thickclub
     local count = #find_joker('thickclub')
     local xmult = center.ability.extra.xmult + center.ability.extra.Xmult_mod * count

@@ -7,7 +7,7 @@ local wailmer = {
   pos = PokemonSprites["wailmer"].base.pos,
   config = { extra = { chips = 80, rounds = 4 } },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.chips, center.ability.extra.rounds}}
   end,
   rarity = 1,
@@ -40,7 +40,7 @@ local wailord = {
   pos = {x = 10, y = 21},
   config = { extra = { chips = 120, chip_mod = 10 } },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.chips, center.ability.extra.chip_mod}}
   end,
   rarity = 2,

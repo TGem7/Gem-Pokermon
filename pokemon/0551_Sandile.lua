@@ -5,7 +5,7 @@ local sandile={
   pos = PokemonSprites["sandile"].base.pos,
   config = { extra = { money = 1, money_mod = 1}, evo_rqmt = 3 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.money, center.ability.extra.money_mod } }
   end,
   rarity = 2,
@@ -42,7 +42,7 @@ local krokorok={
   pos = PokemonSprites["krokorok"].base.pos,
   config = { extra = { money = 3, Xmult = 1, Xmult_mod = .25}, evo_rqmt = 1.5 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return { vars = { center.ability.extra.money, center.ability.extra.Xmult, center.ability.extra.Xmult_mod } }
   end,
   rarity = "poke_safari",

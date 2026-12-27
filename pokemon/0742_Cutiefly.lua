@@ -5,7 +5,7 @@ local cutiefly={
   pos = PokemonSprites["cutiefly"].base.pos,
   config = {extra = {money_mod = 2, money_earned = 0, seeds_scoring = 15, seeds_scored = 0}, evo_rqmt = 15},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.money_mod, center.ability.extra.seeds_scoring}}
   end,
   rarity = 1, 
@@ -39,7 +39,7 @@ local ribombee={
   pos = PokemonSprites["ribombee"].base.pos,
   config = {extra = {money_mod = 4, money_earned = 0}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.money_mod}}
   end,
   rarity = 'poke_safari', 

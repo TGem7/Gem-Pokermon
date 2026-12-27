@@ -11,7 +11,7 @@ local function load_template(item)
     pokermon.sprites.load_sprites(item)
   end
 
-  item.atlas = (custom_atlas and "Gem_" or "poke_") .. item.atlas
+  item.atlas = (custom_atlas and "" or "poke_") .. item.atlas
   item.set = 'Joker'
   item.key = 'j_' .. custom_prefix .. '_' .. item.name
 

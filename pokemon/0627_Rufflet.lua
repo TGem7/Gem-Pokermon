@@ -4,7 +4,7 @@ local rufflet={
   pos = PokemonSprites["rufflet"].base.pos,
   config = {extra = {mult = 2, rounds = 4, suit = "Spades", drawn = 0}, evo_rqmt = 25},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.rounds, localize(center.ability.extra.suit, 'suits_singular'),
     math.max(0, self.config.evo_rqmt - center.ability.extra.drawn)}}
   end,
@@ -57,7 +57,7 @@ local braviary={
   pos = PokemonSprites["braviary"].base.pos,
   config = {extra = {Xmult_multi = 1.25, suit = "Spades"}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.Xmult_multi, localize(center.ability.extra.suit, 'suits_singular')}}
   end,
   rarity = "poke_safari",
@@ -94,7 +94,7 @@ local hisuian_braviary={
   pos = {x = 4, y = 9},
   config = {extra = {scry = 4, Xmult_multi = 1.35, suit = "Spades"}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = { center.ability.extra.scry, center.ability.extra.Xmult_multi, localize(center.ability.extra.suit, 'suits_singular')}}
   end,
   rarity = "poke_safari",
