@@ -7,7 +7,6 @@ local miraidon={
   soul_pos = {x = 5, y = 67}, 
   config = {extra = {key = nil}},
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
     return {vars = {}}
   end,
   rarity = 4, 

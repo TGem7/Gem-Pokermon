@@ -84,7 +84,6 @@ local krookodile={
   pos = PokemonSprites["krookodile"].base.pos,
   config = { extra = { money = 3, money_mod = 1, Xmult = 1.5, Xmult_mod = .25} },
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
     return { vars = { card.ability.extra.money, card.ability.extra.money_mod, card.ability.extra.Xmult, card.ability.extra.Xmult_mod } }
   end,
   rarity = "poke_safari",
