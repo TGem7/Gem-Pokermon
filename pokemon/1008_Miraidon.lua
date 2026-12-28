@@ -1,4 +1,4 @@
-
+local E = pokermon.energy
 
 -- Miraidon 1008
 local miraidon={
@@ -16,45 +16,25 @@ local miraidon={
   atlas = "AtlasJokersBasicNatdex",
   gen = 9,
   blueprint_compat = true,
-      apply = function(self, card, val)
-        card.ability[self.key] = val
-        G.E_MANAGER:add_event(Event({
-            trigger = "after",
-            time = 0.2,
-            func = function()
-                pokermon.energy.increase(card, pokermon.get_type(card), (pokermon.energy.max + (G.GAME.energy_plus or 0) +
-                    (type(card.ability.extra) == "table" and card.ability.extra.e_limit_up or 0)) - pokermon.energy.get_count(card), true)
-                card:juice_up(1, 0.5)
-                return true
-            end
-        }))
-    end,
-calculate = function(self, card, context)
--- Create a random Future Paradox joker when boss blind defeated
-   if context.end_of_round and context.game_over == false and context.main_eval and G.GAME.blind.boss and (#G.jokers.cards + G.GAME.joker_buffer) < G.jokers.config.card_limit then
-          G.GAME.joker_buffer = G.GAME.joker_buffer + 1
-          G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function()
-            G.GAME.joker_buffer = 0
-            play_sound('timpani')
-            -- if edition is nil, it'll try again for an edition
-            local _card = SMODS.create_card({set = "Joker", rarity = "Gem_future_paradox", area = G.jokers, key = card.ability.extra.key})
-            pokermon.energy.increase(_card, pokermon.get_type(_card), pokermon.energy.max + (G.GAME.energy_plus or 0) +
-                    (type(card.ability.extra) == "table" and card.ability.extra.e_limit_up or 0) - pokermon.energy.get_count(_card), true)
-            _card:add_to_deck()
-            local loc = 1
-            for i,jkr in ipairs(G.jokers.cards) do
-              if jkr == card then
-                loc = i
-              end
-            end
-            if card.edition and card.edition.poke_shiny then
-              SMODS.change_booster_limit(-1)
-            end
-            G.jokers:emplace(_card, loc)
-            return true
-          end}))
-   end
-end,
+  calculate = function(self, card, context)
+    -- Create a random Future Paradox joker when boss blind defeated
+    if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss
+        and (#G.jokers.cards + G.GAME.joker_buffer) < G.jokers.config.card_limit then
+      G.GAME.joker_buffer = G.GAME.joker_buffer + 1
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.4,
+        func = function()
+          G.GAME.joker_buffer = 0
+          play_sound('timpani')
+          -- if edition is nil, it'll try again for an edition
+          local _card = SMODS.add_card({ set = "Joker", rarity = "Gem_future_paradox", area = G.jokers })
+          E.energize(_card, E.get_card_maximum(_card) - E.get_count(_card), { silent = true })
+          return true
+        end
+      }))
+    end
+  end,
 }
 
 return {
