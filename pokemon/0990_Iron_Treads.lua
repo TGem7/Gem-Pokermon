@@ -7,7 +7,7 @@ local iron_treads={
   soul_pos = {x = 29, y = 65}, 
   config = {extra = {Xmult = 1, Xmult_mod = 0.25}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.Xmult, center.ability.extra.Xmult_mod,}}
   end,
   rarity = "Gem_future_paradox", 

@@ -7,7 +7,7 @@ local iron_bundle={
   soul_pos = {x = 1, y = 66}, 
   config = {extra = {money = 8, Xmult = 0.05, total_sell_value = 0}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = {set = 'Other', key = 'deli_gift'}
     if pokermon_config.detailed_tooltips then
       if not center.edition or (center.edition and not center.edition.polychrome) then

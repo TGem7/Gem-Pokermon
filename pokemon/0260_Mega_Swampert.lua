@@ -9,7 +9,7 @@ local mega_swampert={
   config = {extra = {chips = 80, chip_mod = 20, num = 1, dem = 5,
   targets = {{value = "Ace", id = "14"}, {value = "King", id = "13"}, {value = "Queen", id = "12"}}}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = {set = 'Other', key = 'nature', vars = {"rank"}}
     local Chips = center.ability.extra.chips + center.ability.extra.chip_mod * (pokermon.find_cards_by_ptype(center, "Water") + pokermon.find_cards_by_ptype(center, "Earth"))
     local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num + (pokermon.find_cards_by_ptype(center, "Water") + pokermon.find_cards_by_ptype(center, "Earth")), center.ability.extra.dem, 'alcremie')

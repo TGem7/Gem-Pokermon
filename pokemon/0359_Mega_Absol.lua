@@ -8,7 +8,7 @@ local mega_absol={
   soul_pos = {x = 9, y = 5},
   config = {extra = {Xmult = 3, volatile = "left", volatile2 = "right"}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.Xmult}}
   end,
   rarity = "poke_mega",

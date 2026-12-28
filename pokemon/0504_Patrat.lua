@@ -4,7 +4,7 @@ local patrat={
   pos = PokemonSprites["patrat"].base.pos,
   config = {extra = {scry = 2, money_mod = 1, earned = 0}, evo_rqmt = 8},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     local money_left = math.max(0, self.config.evo_rqmt - center.ability.extra.earned)
     return {vars = { center.ability.extra.scry, center.ability.extra.money_mod, money_left, localize(G.GAME.current_round.bulb1card and G.GAME.current_round.bulb1card.rank or "Ace", 'ranks')}}
   end,
@@ -54,7 +54,7 @@ local watchog={
   pos = PokemonSprites["watchog"].base.pos,
   config = {extra = {scry = 4, money_mod = 2, money_mod1 = 2, money_mod2 = 1, earned = 0}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = { center.ability.extra.scry, center.ability.extra.money_mod, localize(G.GAME.current_round.bulb1card and G.GAME.current_round.bulb1card.rank or "Ace", 'ranks'), center.ability.extra.money_mod2}}
   end,
   rarity = "poke_safari",

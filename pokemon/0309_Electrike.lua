@@ -6,7 +6,7 @@ local electrike = {
   pos = PokemonSprites["electrike"].base.pos,
   config = {extra = {targets = {{value = "Ace", id = "14"}, {value = "King", id = "13"}, {value = "Queen", id = "12"}}, rounds = 4}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     info_queue[#info_queue+1] = {set = 'Other', key = 'nature', vars = {"rank"}}
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_gold
@@ -51,7 +51,7 @@ local manectric = {
   pos = PokemonSprites["manectric"].base.pos,
   config = {extra = {money_mod = 2, money_increase = 1, targets = {{value = "Ace", id = "14"}, {value = "King", id = "13"}, {value = "Queen", id = "12"}}}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_gold
     end
@@ -105,7 +105,7 @@ local mega_manectric = {
   soul_pos = {x = 5, y = 5},
   config = {extra = {Xmult_multi = 2, targets = {{value = "Ace", id = "14"}, {value = "King", id = "13"}, {value = "Queen", id = "12"}}}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_gold
     end

@@ -5,7 +5,7 @@ local phantump={
   pos = PokemonSprites["phantump"].base.pos,
   config = {extra = {}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {}}
   end,
   rarity = 2, 
@@ -33,7 +33,7 @@ local trevenant={
   pos = PokemonSprites["trevenant"].base.pos,
   config = {extra = {fours_remaining = 10, growth = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.fours_remaining, center.ability.extra.growth}}
   end,
   rarity = 'poke_safari', 

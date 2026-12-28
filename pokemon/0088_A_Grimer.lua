@@ -5,7 +5,7 @@ local alolan_grimer = {
   pos = {x = 14, y = 3},
   config = {extra = {rounds = 5}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.rounds}}
   end,
   rarity = 2,
@@ -47,7 +47,7 @@ local alolan_muk = {
   pos = {x = 0, y = 4},
   config = {extra = {num = 1, dem = 4}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'alolan_grimer')
     return {vars = {num, dem}}
   end,

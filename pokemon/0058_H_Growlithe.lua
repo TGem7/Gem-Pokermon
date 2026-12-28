@@ -4,7 +4,7 @@ local hisuian_growlithe={
   pos = {x = 14, y = 5},
   config = {extra = {mult = 8}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.c_poke_firestone
     end
@@ -53,7 +53,7 @@ local hisuian_arcanine={
   pos = {x = 0, y = 6},
   config = {extra = {mult = 12, Xmult = 2}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = G.P_CENTERS.m_stone
       info_queue[#info_queue+1] = G.P_CENTERS.m_wild

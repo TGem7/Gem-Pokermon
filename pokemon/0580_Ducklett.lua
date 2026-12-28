@@ -4,7 +4,7 @@ local ducklett = {
   pos = PokemonSprites["ducklett"].base.pos,
   config = {extra = {chips = 15, rounds = 4}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.chips, center.ability.extra.rounds}}
   end,
   rarity = 1,
@@ -36,7 +36,7 @@ local swanna = {
   pos = PokemonSprites["swanna"].base.pos,
   config = {extra = {chips = 10, retriggers = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.chips}}
   end,
   rarity = 2,

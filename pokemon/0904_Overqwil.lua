@@ -5,7 +5,6 @@ local hisuian_qwilfish={
   pos = {x = 2, y = 5},
   config = {extra = {chips = 0, chip_mod = 10}, evo_rqmt = 120},
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
     info_queue[#info_queue+1] = G.P_CENTERS.m_stall_toxic
     return {vars = {card.ability.extra.chips, card.ability.extra.chip_mod}}
   end,
@@ -66,8 +65,6 @@ local overqwil={
   pos = PokemonSprites["overqwil"].base.pos,
   config = {extra = {chips = 120, chip_mod = 10}},
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
-    info_queue[#info_queue+1] = G.P_CENTERS.m_stall_toxic
     return {vars = {card.ability.extra.chips, card.ability.extra.chip_mod}}
   end,
   rarity = "poke_safari",

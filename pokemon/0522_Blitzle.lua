@@ -4,7 +4,7 @@ local blitzle={
   pos = PokemonSprites["blitzle"].base.pos,
   config = {extra = {mult = 0, mult_mod = 6}, evo_rqmt = 12},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
   end,
   rarity = 1, 
@@ -40,7 +40,7 @@ local zebstrika={
   pos = PokemonSprites["zebstrika"].base.pos,
   config = {extra = {mult = 0, mult_mod = 10, count = 0}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = {key = 'tag_skip', set = 'Tag', specific_vars = {5, 5 * G.GAME.skips}}
     end

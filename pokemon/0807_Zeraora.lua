@@ -7,7 +7,7 @@ local zeraora = {
   soul_pos = {x = 23, y = 53}, 
   config = {extra = {Xmult_multi = 1.75}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.Xmult_multi, }}
   end,
   rarity = 4,

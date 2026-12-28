@@ -70,7 +70,7 @@ local milcery = {
   pos = PokemonSprites["milcery"].base.pos,
   config = { extra = { prev_drag_x = 0, prev_drag_y = 0, dist_dragged = 0 }, shake_rqmt = 25 },
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.money}}
   end,
   designer = "Emma",
@@ -97,7 +97,7 @@ local alcremie = {
   pos = {x = 10, y = 0},
   config = {extra = {money = 4, num = 1, dem = 10}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'alcremie')
     return {vars = {center.ability.extra.money, num, dem}}
   end,
@@ -142,7 +142,7 @@ local alcremie_berry = {
   pos = {x = 12, y = 1},
   config = {extra = {rounds = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.rounds}}
   end,
   calculate = function(self, card, context)
@@ -165,12 +165,12 @@ local alcremie_love = {
   pos = {x = 14, y = 2},
   config = {extra = {rounds = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.rounds}}
   end,
   calculate = function(self, card, context)
     if context.before and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
-      local forced_key = pokermon.energy.get_matching_energy(G.jokers.cards[1]);
+      local forced_key = pokermon.get_matching_energy(G.jokers.cards[1]);
       local _card = SMODS.add_card({set = "poke_energy", key = forced_key})
       SMODS.calculate_effect({message = localize("poke_plus_energy"), colour = G.ARGS.LOC_COLOURS["pink"]}, _card)
     end
@@ -183,7 +183,7 @@ local alcremie_star = {
   pos = {x = 0, y = 4},
   config = {extra = {money_mod = 3, money_earned = 0, rounds = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.money_mod, center.ability.extra.money_earned, center.ability.extra.rounds}}
   end,
   calculate = function(self, card, context)
@@ -203,7 +203,7 @@ local alcremie_clover = {
   pos = {x = 2, y = 5},
   config = {extra = {num = 1, dem = 5, money_mod = 2, rounds = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.num, center.ability.extra.dem, center.ability.extra.money_mod, center.ability.extra.rounds}}
   end,
   calculate = function(self, card, context)
@@ -231,7 +231,7 @@ local alcremie_flower = {
   pos = {x = 4, y = 6},
   config = {extra = {rounds = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.rounds}}
   end,
   calculate = function(self, card, context)
@@ -248,7 +248,7 @@ local alcremie_ribbon = {
   pos = {x = 6, y = 7},
   config = {extra = {rounds = 1}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.rounds}}
   end,
   calculate = function(self, card, context)

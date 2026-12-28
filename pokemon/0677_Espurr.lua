@@ -4,7 +4,6 @@ local espurr={
   pos = PokemonSprites["espurr"].base.pos,
   config = {extra = {scry = 2, mult = 2, money_threshold = 25, rounds = 4}},
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
     info_queue[#info_queue + 1] = {set = 'Other', key = 'scry_cards'}
     return {vars = {card.ability.extra.scry, card.ability.extra.mult, card.ability.extra.rounds, card.ability.extra.money_threshold}}
   end,

@@ -6,7 +6,6 @@ local stufful={
   pos = PokemonSprites["stufful"].base.pos,
   config = { extra = { mult = 8, rounds = 4 } },
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
     return { vars = { card.ability.extra.mult, card.ability.extra.rounds } }
   end,
   rarity = 1,
@@ -35,7 +34,6 @@ local bewear={
   pos = PokemonSprites["bewear"].base.pos,
   config = { extra = { Xmult_multi = 1.5, rounds = 4 } },
   loc_vars = function(self, info_queue, card)
-    pokermon.type_tooltip(self, info_queue, card)
     return { vars = { card.ability.extra.Xmult_multi } }
   end,
   rarity = 'poke_safari',

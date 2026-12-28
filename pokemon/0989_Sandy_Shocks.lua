@@ -7,7 +7,7 @@ local sandy_shocks={
   soul_pos = {x = 27, y = 65}, 
   config = {extra = {Xmult = 1.5, count = 10}},
   loc_vars = function(self, info_queue, center)
-    pokermon.type_tooltip(self, info_queue, center)
+    
     return {vars = {center.ability.extra.Xmult, center.ability.extra.count}}
   end,
   rarity = "Gem_paradox", 
